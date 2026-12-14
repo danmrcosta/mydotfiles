@@ -21,6 +21,10 @@ senha em pílula e botões discretos de energia na parte inferior.
   - ↻ Reiniciar (`systemctl reboot`)
   - ☾ Suspender (`systemctl suspend`)
   - 👥 Trocar usuário (encerra a sessão do niri e volta para o `ly`)
+- **Bloqueio automático por inatividade** (`scripts/idle.sh` com `swayidle`):
+  - **5 min** sem atividade → bloqueia a tela
+  - **10 min** sem atividade → desliga o monitor (economia de bateria)
+  - **antes de suspender/fechar a tampa** → bloqueia a tela
 
 ## 📦 Dependências
 
@@ -31,7 +35,8 @@ sudo pacman -S --needed \
     gtklock-powerbar-module \
     fprintd \
     accountsservice \
-    inter-font
+    inter-font \
+    swayidle
 ```
 
 A digital é cadastrada com `fprintd-enroll` (no ThinkPad já está cadastrada como
@@ -59,9 +64,20 @@ Adicione (ou substitua o bind do swaylock) em `~/.config/niri/config.kdl`:
 
 ```kdl
 Super+Alt+L {
-    spawn "/home/dan/.config/gtklock/scripts/lock.sh"
+    spawn "sh" "-c" "exec $HOME/.config/gtklock/scripts/lock.sh"
 }
 ```
+
+### Bloqueio automático no Niri
+
+Troque o `spawn-at-startup` do idle em `~/.config/niri/config.kdl` por:
+
+```kdl
+spawn-at-startup "sh" "-c" "exec $HOME/.config/gtklock/scripts/idle.sh"
+```
+
+Os tempos ficam no `scripts/idle.sh` (`timeout 300` para bloquear e
+`timeout 600` para desligar o monitor).
 
 ### Atalho no River
 
@@ -84,6 +100,7 @@ lockscreen/
     ├── lock.sh             # inicia o gtklock com todo o tema
     ├── fingerprint-watch.sh# aguarda a digital e desbloqueia
     ├── fingerprint-stop.sh # encerra o watcher ao desbloquear
+    ├── idle.sh            # auto-bloqueio em 5 min + monitor off em 10 min
     └── switch-user.sh      # volta para a tela de login (ly)
 ```
 

@@ -37,6 +37,7 @@ sudo pacman -Syu --needed \
     fprintd \
     accountsservice \
     inter-font \
+    swayidle \
     flatpak
 
 # 2. Configurar o Flathub para o Flatpak

@@ -36,6 +36,7 @@ no topo, avatar do usuário, campo de senha em pílula e botões discretos de en
 
 * **Desbloqueio:** senha da conta do usuário (via PAM) **ou** digital do ThinkPad (via `fprintd`).
 * **Botões:** desligar direto, reiniciar, suspender e trocar usuário (volta para o `ly`).
+* **Auto-bloqueio:** bloqueia sozinho após **5 min** de inatividade e desliga o monitor após **10 min** (economia de bateria).
 * **Atalho no Niri:** `Super+Alt+L` → `~/.config/gtklock/scripts/lock.sh`.
 
 ![Preview da tela de bloqueio](lockscreen/preview.png)
