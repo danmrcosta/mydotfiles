@@ -1,0 +1,128 @@
+/* Tela de bloqueio estilo macOS — gtklock */
+
+window {
+    background-color: #000000;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* Relógio gigante e data no topo, como no macOS */
+#clock-label,
+window.focused:not(.hidden) #clock-label {
+    font-family: "Inter Display", "Inter", "Adwaita Sans", sans-serif;
+    font-size: 94px;
+    font-weight: 200;
+    color: #ffffff;
+    text-shadow: 0 3px 22px rgba(0, 0, 0, 0.65);
+}
+
+#date-label,
+window.focused:not(.hidden) #date-label {
+    font-family: "Inter", "Adwaita Sans", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+/* Avatar + nome do usuário (módulo userinfo) */
+#user-name {
+    font-family: "Inter", "Adwaita Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.70);
+    margin-bottom: 6px;
+}
+
+#user-image {
+    margin-bottom: 6px;
+}
+
+/* Campo de senha em formato de pílula */
+#input-field {
+    background-color: rgba(24, 24, 28, 0.48);
+    background-image: none;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 22px;
+    padding: 8px 16px;
+    color: #ffffff;
+    caret-color: #ffffff;
+    font-family: "Inter", "Adwaita Sans", sans-serif;
+    font-size: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+#input-field:focus {
+    background-color: rgba(24, 24, 28, 0.62);
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12),
+                0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+#input-field selection {
+    background-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+#input-field image {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+#fingerprint-hint {
+    font-family: "Inter", "Adwaita Sans", sans-serif;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.74);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.70);
+    margin-top: 2px;
+}
+
+#warning-label {
+    color: #ffd60a;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#error-label {
+    color: #ff6961;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Botões de energia / trocar usuário na parte inferior */
+#powerbar-revealer {
+    margin-bottom: 36px;
+}
+
+#powerbar-box button {
+    background-color: rgba(24, 24, 28, 0.46);
+    background-image: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    min-width: 46px;
+    min-height: 46px;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    transition: background-color 150ms ease;
+}
+
+#powerbar-box button:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+#powerbar-box button:active {
+    background-color: rgba(255, 255, 255, 0.34);
+}
+
+#poweroff-button:hover {
+    background-color: rgba(255, 69, 58, 0.85);
+    border-color: rgba(255, 255, 255, 0.30);
+}
+
+#userswitch-button:hover {
+    background-color: rgba(10, 132, 255, 0.85);
+    border-color: rgba(255, 255, 255, 0.30);
+}

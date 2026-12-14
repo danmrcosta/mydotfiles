@@ -29,6 +29,21 @@ O script de instalação também prepara o terreno com ferramentas essenciais pa
 
 ---
 
+## 🔒 Tela de bloqueio estilo macOS
+
+Tela de bloqueio minimalista com foto da Sabrina em preto e branco, relógio e data
+no topo, avatar do usuário, campo de senha em pílula e botões discretos de energia.
+
+* **Desbloqueio:** senha da conta do usuário (via PAM) **ou** digital do ThinkPad (via `fprintd`).
+* **Botões:** desligar direto, reiniciar, suspender e trocar usuário (volta para o `ly`).
+* **Atalho no Niri:** `Super+Alt+L` → `~/.config/gtklock/scripts/lock.sh`.
+
+![Preview da tela de bloqueio](lockscreen/preview.png)
+
+Mais detalhes em [`lockscreen/README.md`](lockscreen/README.md).
+
+---
+
 ## 📦 Dependências e Instalação
 
 Se você estiver reinstalando o sistema (ex: Arch Linux), o script automatizado (`install.sh`) cuida de tudo para você: pacotes oficiais, Paru, Flatpak, repositórios e links simbólicos das configurações.

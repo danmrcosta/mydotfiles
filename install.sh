@@ -5,6 +5,8 @@ GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+
 echo -e "${BLUE}=== Iniciando a instalação do Rice do Dan ===${NC}"
 
 # 1. Atualizar o sistema e instalar pacotes base do Arch (incluindo Flatpak)
@@ -29,6 +31,12 @@ sudo pacman -Syu --needed \
     wlsunset \
     brightnessctl \
     wl-clipboard \
+    gtklock \
+    gtklock-userinfo-module \
+    gtklock-powerbar-module \
+    fprintd \
+    accountsservice \
+    inter-font \
     flatpak
 
 # 2. Configurar o Flathub para o Flatpak
@@ -41,7 +49,7 @@ if ! command -v paru &> /dev/null; then
     git clone https://aur.archlinux.org/paru.git /tmp/paru
     cd /tmp/paru
     makepkg -si --noconfirm
-    cd ~/rice
+    cd "$REPO_DIR"
 else
     echo -e "${GREEN}[3/5] Paru já está instalado.${NC}"
 fi
@@ -57,16 +65,23 @@ echo -e "${GREEN}[5/5] Aplicando dotfiles (symlinks)...${NC}"
 mkdir -p ~/.config
 
 # Alacritty
-ln -sfn ~/rice/alacritty ~/.config/alacritty
+ln -sfn "$REPO_DIR/alacritty" ~/.config/alacritty
 
 # NvChad (Neovim)
-ln -sfn ~/rice/nvim ~/.config/nvim
+ln -sfn "$REPO_DIR/nvim" ~/.config/nvim
 
 # River
-ln -sfn ~/rice/river ~/.config/river
+ln -sfn "$REPO_DIR/river" ~/.config/river
+
+# Tela de bloqueio estilo macOS (gtklock)
+ln -sfn "$REPO_DIR/lockscreen" ~/.config/gtklock
+ln -sfn "$REPO_DIR/lockscreen/assets/sabrina-avatar.jpg" ~/.face
+
+# Avatar/nome no módulo userinfo do gtklock
+sudo systemctl enable --now accounts-daemon 2>/dev/null || true
 
 # PCManFM
 mkdir -p ~/.config/pcmanfm/default
-ln -sfn ~/rice/pcmanfm ~/.config/pcmanfm/default/settings.conf 2>/dev/null || true
+ln -sfn "$REPO_DIR/pcmanfm" ~/.config/pcmanfm/default/settings.conf 2>/dev/null || true
 
 echo -e "${BLUE}=== Instalação concluída com sucesso! Reinicie a sessão para carregar o River. ===${NC}"
