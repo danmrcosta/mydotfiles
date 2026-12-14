@@ -1,88 +1,58 @@
 #!/bin/bash
+# Instala os pacotes e liga as configs deste repositório.
 
-# Cores para output
-GREEN='\033[0;32m'
-BLUE='\033[0;34m'
-NC='\033[0m' # No Color
+set -e
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-echo -e "${BLUE}=== Iniciando a instalação do Rice do Dan ===${NC}"
-
-# 1. Atualizar o sistema e instalar pacotes base do Arch (incluindo Flatpak)
-echo -e "${GREEN}[1/5] Instalando pacotes e dependências oficiais (Pacman)...${NC}"
+echo "==> Pacotes (pacman)"
 sudo pacman -Syu --needed \
-    git \
-    base-devel \
-    alacritty \
-    neovim \
-    pcmanfm \
-    gvfs \
-    file-roller \
-    otf-font-awesome \
-    ttf-jetbrains-mono-nerd \
-    fuzzel \
-    waybar \
-    mako \
-    polkit-gnome \
-    grim \
-    slurp \
-    swappy \
-    wlsunset \
-    brightnessctl \
-    wl-clipboard \
-    gtklock \
-    gtklock-userinfo-module \
-    gtklock-powerbar-module \
-    fprintd \
-    accountsservice \
-    inter-font \
-    swayidle \
-    flatpak
+    git base-devel \
+    niri waybar rofi \
+    alacritty neovim \
+    pcmanfm gvfs \
+    mako polkit-gnome \
+    swaybg swayidle gammastep \
+    wl-clipboard brightnessctl \
+    wireplumber \
+    gtklock gtklock-userinfo-module gtklock-powerbar-module \
+    fprintd accountsservice inter-font \
+    otf-font-awesome ttf-jetbrains-mono-nerd \
+    ly flatpak
 
-# 2. Configurar o Flathub para o Flatpak
-echo -e "${GREEN}[2/5] Adicionando o repositório Flathub ao Flatpak...${NC}"
+echo "==> Paru + cliphist (AUR)"
+if ! command -v paru >/dev/null 2>&1; then
+    git clone https://aur.archlinux.org/paru.git /tmp/paru
+    (cd /tmp/paru && makepkg -si --noconfirm)
+fi
+paru -S --needed --noconfirm cliphist
+
+echo "==> Flathub"
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-# 3. Instalar o Paru (AUR Helper) se não existir
-if ! command -v paru &> /dev/null; then
-    echo -e "${GREEN}[3/5] Instalando o Paru (AUR helper)...${NC}"
-    git clone https://aur.archlinux.org/paru.git /tmp/paru
-    cd /tmp/paru
-    makepkg -si --noconfirm
-    cd "$REPO_DIR"
-else
-    echo -e "${GREEN}[3/5] Paru já está instalado.${NC}"
-fi
+echo "==> Login (ly) e avatar"
+sudo systemctl enable ly@tty1.service
+sudo systemctl enable --now accounts-daemon
 
-# 4. Instalar pacotes do AUR (como o riverwm)
-echo -e "${GREEN}[4/5] Instalando pacotes do AUR (River compositor, etc)...${NC}"
-paru -S --needed --noconfirm river-git
+link() {
+    local src="$1" dst="$2"
+    mkdir -p "$(dirname "$dst")"
+    if [ -e "$dst" ] && [ ! -L "$dst" ]; then
+        mv "$dst" "$dst.bak-$(date +%Y%m%d%H%M%S)"
+    fi
+    ln -sfn "$src" "$dst"
+}
 
-# 5. Configurando os Symlinks das Dotfiles
-echo -e "${GREEN}[5/5] Aplicando dotfiles (symlinks)...${NC}"
+echo "==> Links das configs"
+link "$REPO_DIR/alacritty" "$HOME/.config/alacritty"
+link "$REPO_DIR/niri" "$HOME/.config/niri"
+link "$REPO_DIR/waybar" "$HOME/.config/waybar"
+link "$REPO_DIR/mako" "$HOME/.config/mako"
+link "$REPO_DIR/nvim" "$HOME/.config/nvim"
+link "$REPO_DIR/pcmanfm" "$HOME/.config/pcmanfm"
+link "$REPO_DIR/lockscreen" "$HOME/.config/gtklock"
+link "$REPO_DIR/lockscreen/assets/sabrina-avatar.jpg" "$HOME/.face"
+link "$REPO_DIR/.bash_profile" "$HOME/.bash_profile"
+link "$REPO_DIR/.bashrc" "$HOME/.bashrc"
 
-# Criar pastas de config se não existirem
-mkdir -p ~/.config
-
-# Alacritty
-ln -sfn "$REPO_DIR/alacritty" ~/.config/alacritty
-
-# NvChad (Neovim)
-ln -sfn "$REPO_DIR/nvim" ~/.config/nvim
-
-# River
-ln -sfn "$REPO_DIR/river" ~/.config/river
-
-# Tela de bloqueio estilo macOS (gtklock)
-ln -sfn "$REPO_DIR/lockscreen" ~/.config/gtklock
-ln -sfn "$REPO_DIR/lockscreen/assets/sabrina-avatar.jpg" ~/.face
-
-# Avatar/nome no módulo userinfo do gtklock
-sudo systemctl enable --now accounts-daemon 2>/dev/null || true
-
-# PCManFM
-mkdir -p ~/.config/pcmanfm/default
-ln -sfn "$REPO_DIR/pcmanfm" ~/.config/pcmanfm/default/settings.conf 2>/dev/null || true
-
-echo -e "${BLUE}=== Instalação concluída com sucesso! Reinicie a sessão para carregar o River. ===${NC}"
+echo "Pronto. Faça logout (ou reinicie) para entrar pelo niri."

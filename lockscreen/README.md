@@ -1,115 +1,73 @@
-# 🔒 Tela de bloqueio estilo macOS
+# Tela de bloqueio
 
-Tela de bloqueio minimalista feita com [gtklock](https://github.com/jovanlanik/gtklock),
-com visual inspirado no macOS: relógio e data no topo, avatar do usuário, campo de
-senha em pílula e botões discretos de energia na parte inferior.
+Tela de bloqueio feita com [gtklock](https://github.com/jovanlanik/gtklock),
+com visual estilo macOS: relógio e data no topo, avatar, campo de senha em
+pílula e botões de energia embaixo.
 
-![Preview da tela de bloqueio](preview.png)
+![Preview](preview.png)
 
-## ✨ O que está incluído
+## O que faz
 
-- **Foto da Sabrina em preto e branco** como fundo (`assets/sabrina-lock.jpg`)
-  e avatar circular (`assets/sabrina-avatar.jpg`).
-- **Relógio e data em português** (`%H:%M` e `%A, %d de %B`).
-- **Desbloqueio por senha da conta do usuário** (PAM do sistema). A senha **não**
-  fica salva em nenhum arquivo do repositório.
-- **Desbloqueio pela digital do ThinkPad**: um watcher roda `fprintd-verify` em
-  segundo plano enquanto a tela está bloqueada; quando a digital é reconhecida,
-  ele envia `SIGUSR1` ao gtklock (mecanismo oficial de desbloqueio do gtklock).
-- **Botões inferiores**:
-  - ⏻ Desligar direto (`systemctl -i poweroff`)
-  - ↻ Reiniciar (`systemctl reboot`)
-  - ☾ Suspender (`systemctl suspend`)
-  - 👥 Trocar usuário (encerra a sessão do niri e volta para o `ly`)
-- **Bloqueio automático por inatividade** (`scripts/idle.sh` com `swayidle`):
-  - **5 min** sem atividade → bloqueia a tela
-  - **10 min** sem atividade → desliga o monitor (economia de bateria)
-  - **antes de suspender/fechar a tampa** → bloqueia a tela
+- Fundo com a foto da Sabrina em preto e branco (`assets/sabrina-lock.jpg`) e
+  avatar circular (`assets/sabrina-avatar.jpg`).
+- Desbloqueio por senha (PAM do sistema) ou pela digital do ThinkPad
+  (`fprintd` + um watcher que manda `SIGUSR1` pro gtklock quando reconhece).
+- Botões: desligar, reiniciar, suspender e trocar usuário (encerra a sessão do
+  niri e volta pro ly).
+- Bloqueio automático com `swayidle`: 5 min bloqueia, 10 min desliga o monitor,
+  e bloqueia antes de suspender/fechar a tampa.
 
-## 📦 Dependências
+## Dependências
 
 ```bash
 sudo pacman -S --needed \
-    gtklock \
-    gtklock-userinfo-module \
-    gtklock-powerbar-module \
-    fprintd \
-    accountsservice \
-    inter-font \
-    swayidle
+    gtklock gtklock-userinfo-module gtklock-powerbar-module \
+    fprintd accountsservice inter-font swayidle
 ```
 
-A digital é cadastrada com `fprintd-enroll` (no ThinkPad já está cadastrada como
-`right-index-finger`). O módulo `userinfo` usa o `accounts-daemon` para exibir o
-avatar/nome; o `install.sh` já habilita o serviço.
+A digital é cadastrada com `fprintd-enroll`. O módulo userinfo usa o
+`accounts-daemon` pra pegar nome/avatar; o `install.sh` já habilita o serviço.
 
-## 🚀 Instalação
-
-O `install.sh` do repositório cria os links simbólicos:
-
-```text
-~/.config/gtklock -> <repo>/lockscreen
-~/.face           -> <repo>/lockscreen/assets/sabrina-avatar.jpg
-```
-
-Depois é só chamar o script de bloqueio:
+## Uso
 
 ```bash
 ~/.config/gtklock/scripts/lock.sh
 ```
 
-### Atalho no Niri
-
-Adicione (ou substitua o bind do swaylock) em `~/.config/niri/config.kdl`:
+Já está ligado no niri em dois lugares (`niri/config.kdl`):
 
 ```kdl
+spawn-at-startup "sh" "-c" "exec $HOME/.config/gtklock/scripts/idle.sh"
+
 Super+Alt+L {
     spawn "sh" "-c" "exec $HOME/.config/gtklock/scripts/lock.sh"
 }
 ```
 
-### Bloqueio automático no Niri
+Os tempos do idle ficam em `scripts/idle.sh`.
 
-Troque o `spawn-at-startup` do idle em `~/.config/niri/config.kdl` por:
-
-```kdl
-spawn-at-startup "sh" "-c" "exec $HOME/.config/gtklock/scripts/idle.sh"
-```
-
-Os tempos ficam no `scripts/idle.sh` (`timeout 300` para bloquear e
-`timeout 600` para desligar o monitor).
-
-### Atalho no River
-
-```sh
-riverctl map normal Super+Alt L spawn '~/.config/gtklock/scripts/lock.sh'
-```
-
-## 🗂️ Arquivos
+## Arquivos
 
 ```text
 lockscreen/
-├── config.ini              # configuração do gtklock e dos módulos
-├── style.css               # tema estilo macOS
-├── layout.ui               # layout (relógio no topo, avatar/senha no centro)
-├── preview.png             # print de como a tela fica
+├── config.ini
+├── style.css
+├── layout.ui
+├── preview.png
 ├── assets/
-│   ├── sabrina-lock.jpg    # wallpaper P&B (1920x1080)
-│   └── sabrina-avatar.jpg  # avatar circular do usuário
+│   ├── sabrina-lock.jpg
+│   └── sabrina-avatar.jpg
 └── scripts/
-    ├── lock.sh             # inicia o gtklock com todo o tema
-    ├── fingerprint-watch.sh# aguarda a digital e desbloqueia
-    ├── fingerprint-stop.sh # encerra o watcher ao desbloquear
-    ├── idle.sh            # auto-bloqueio em 5 min + monitor off em 10 min
-    └── switch-user.sh      # volta para a tela de login (ly)
+    ├── lock.sh             # abre o gtklock com o tema
+    ├── fingerprint-watch.sh
+    ├── fingerprint-stop.sh
+    ├── idle.sh
+    └── switch-user.sh
 ```
 
-## 🔐 Segurança
+## Segurança
 
-- A autenticação por senha usa o PAM do sistema (`/etc/pam.d/gtklock` →
-  `include login`), ou seja, a senha real da conta (`dan`) — nada de senha
-  hardcoded no repositório.
-- A digital é verificada pelo `fprintd` (D-Bus do sistema) para o usuário da
-  sessão; somente após o retorno de sucesso o script envia `SIGUSR1` ao gtklock.
-- O bloqueio usa o protocolo `ext-session-lock` do Wayland (suportado pelo Niri),
-  então a tela não pode ser capturada/contornada por apps normais.
+- Senha via PAM do sistema, nada salvo no repositório.
+- Digital verificada pelo `fprintd`; só depois do sucesso o watcher manda o
+  sinal de desbloqueio.
+- Usa o protocolo `ext-session-lock` do Wayland (suportado pelo niri).
