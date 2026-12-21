@@ -7,9 +7,9 @@ alacritty + rofi + pcmanfm, tela de bloqueio em gtklock e login pelo ly.
 
 - `niri/` — config do compositor (layout, binds, startup)
 - `waybar/` — barra (workspaces, relógio, bandeja, bateria)
-- `alacritty/` — terminal com tema cinza/retrô
+- `alacritty/` — terminal com tema cinza/retrô (transparência vem do niri)
 - `tmux/` — multiplexador (prefixo `Ctrl+Space`, navegação HJKL igual ao niri)
-- `nvim/` — NvChad
+- `nvim/` — NvChad: tema kanagawa, transparente, LSP clangd + gcc para C
 - `mako/` — notificações
 - `pcmanfm/` — gerenciador de arquivos
 - `lockscreen/` — tela de bloqueio estilo macOS com gtklock (senha ou digital, atalhos de energia, auto-bloqueio com swayidle). Detalhes em `lockscreen/README.md`.
@@ -31,8 +31,11 @@ repositório.
 
 - **Login:** `ly` (TUI, `ly@tty1.service`)
 - **Compositor:** niri, configurado para `eDP-1` com escala 1.25
-- **Terminal:** alacritty, fonte JetBrainsMono Nerd Font
-- **Multiplexador:** tmux (prefixo `Ctrl+Space`, splits `|` e `-`, navegação HJKL)
+- **Terminal:** alacritty, fonte JetBrainsMono Nerd Font, translúcido (0.9) com
+  blur via `window-rule` do niri
+- **Multiplexador:** tmux (prefixo `Ctrl+Space`, splits `v` e `b`, navegação HJKL)
+- **Editor:** NvChad (Neovim) — tema `kanagawa`, fundo transparente, clangd
+  (LSP) para C
 - **Launcher:** rofi (Super+D); Super+V abre o histórico do cliphist
 - **Arquivos:** pcmanfm (Super+E)
 - **Screenshots:** nativo do niri (Print, Super+Shift+S, Super+Shift+Print)
@@ -50,6 +53,24 @@ repositório.
 - `Super+1..9` workspaces, `Super+Tab` workspace anterior
 - `Super+F` maximiza coluna, `Super+Space` flutua, `Super+R` largura
 - `Super+Shift+Q` fecha janela, `Super+Shift+E` sai do niri
+
+## Editor (NvChad) — C
+
+- **Tema:** `kanagawa`, com `transparency = true` (chadrc.lua). Trocar de tema
+  na hora: `<leader>th` (abre o seletor de temas).
+- **Transparência:** o fundo do editor não é pintado pelo Neovim; quem deixa a
+  janela translúcida é o niri (`opacity 0.9` + `blur` no `window-rule` do
+  Alacritty em `niri/config.kdl`). Ajuste o `opacity` lá para mais/menos.
+- **LSP:** `clangd` instalado pelo Mason, ligado no `lua/configs/lspconfig.lua`.
+- **Indentação:** 4 espaços automáticos para `c`, `cpp`, `objc` (padrão do
+  NvChad é 2).
+- **Sintaxe:** treesitter com o parser de C (o Neovim 0.13 já traz o de C
+  embutido) e `C`/`C++` no `ensure_installed`.
+- **Atalhos de C:**
+  - `<leader>cr` — salva, compila com `gcc -Wall -Wextra -g` e **roda** o
+    arquivo atual (abre um terminal embaixo)
+  - `<leader>cb` — só **compila** (mostra os erros do gcc)
+
 
 ## Atalhos do tmux
 

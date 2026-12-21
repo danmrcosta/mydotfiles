@@ -220,6 +220,23 @@ window-rule {
     match app-id="floating-term"
     open-floating true
     default-column-width { proportion 0.4; }
+    // Mesmo efeito do terminal normal: translúcido + blur
+    opacity 0.9
+    background-effect {
+        blur true
+    }
+}
+
+// Janela translúcida: deixa o papel de parede aparecer atrás do terminal
+// e desfoca o que estiver atrás (blur). Tudo configurado aqui no niri,
+// então o alacritty pode ficar com opacity = 1.0 (sem conflito).
+// Ajuste o quanto quiser de transparência no "opacity" abaixo (0.0 a 1.0).
+window-rule {
+    match app-id=r#"^Alacritty$"#
+    opacity 0.9
+    background-effect {
+        blur true
+    }
 }
 
 

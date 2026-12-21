@@ -2,8 +2,11 @@
 # import = ["~/.config/alacritty/themes/catppuccin_mocha.toml"]
 
 [window]
-opacity = 1.0  # Monitores antigos eram 100% sólidos
-blur = false   # Sem firulas modernas de desfoque
+# A transparência do terminal é feita pelo niri (window-rule do Alacritty:
+# opacity 0.9 + blur). Se um dia usar outro compositor, pode colocar
+# opacity = 0.9 aqui também.
+opacity = 1.0
+blur = false
 padding = { x = 12, y = 12 } 
 
 [colors.primary]
