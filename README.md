@@ -8,6 +8,7 @@ alacritty + rofi + pcmanfm, tela de bloqueio em gtklock e login pelo ly.
 - `niri/` — config do compositor (layout, binds, startup)
 - `waybar/` — barra (workspaces, relógio, bandeja, bateria)
 - `alacritty/` — terminal com tema cinza/retrô
+- `tmux/` — multiplexador (prefixo `Ctrl+Space`, navegação HJKL igual ao niri)
 - `nvim/` — NvChad
 - `mako/` — notificações
 - `pcmanfm/` — gerenciador de arquivos
@@ -31,6 +32,7 @@ repositório.
 - **Login:** `ly` (TUI, `ly@tty1.service`)
 - **Compositor:** niri, configurado para `eDP-1` com escala 1.25
 - **Terminal:** alacritty, fonte JetBrainsMono Nerd Font
+- **Multiplexador:** tmux (prefixo `Ctrl+Space`, splits `|` e `-`, navegação HJKL)
 - **Launcher:** rofi (Super+D); Super+V abre o histórico do cliphist
 - **Arquivos:** pcmanfm (Super+E)
 - **Screenshots:** nativo do niri (Print, Super+Shift+S, Super+Shift+Print)
@@ -48,3 +50,39 @@ repositório.
 - `Super+1..9` workspaces, `Super+Tab` workspace anterior
 - `Super+F` maximiza coluna, `Super+Space` flutua, `Super+R` largura
 - `Super+Shift+Q` fecha janela, `Super+Shift+E` sai do niri
+
+## Atalhos do tmux
+
+Prefixo: **`Ctrl+Space`** (aperte duas vezes para mandar `Ctrl+Space` ao
+programa). A navegação espelha o niri: `hjkl` foca o pane, `HJKL` (Shift)
+redimensiona, `z` maximiza o pane (como o `Super+F` do niri).
+
+| Atalho | Ação |
+| --- | --- |
+| `prefix` + `\|` | split vertical (duas colunas lado a lado) |
+| `prefix` + `-` | split horizontal (duas linhas empilhadas) |
+| `prefix` + `h/j/k/l` | ir para o pane à esquerda/baixo/cima/direita |
+| `prefix` + `H/J/K/L` | redimensionar o pane (repetível) |
+| `prefix` + setas | navegar entre panes (alternativa ao hjkl) |
+| `prefix` + `z` | maximizar / restaurar o pane |
+| `prefix` + `Space` | próximo layout (tiled, main, etc.) |
+| `prefix` + `c` | nova janela (aba), no diretório atual |
+| `prefix` + `n` / `p` / `Tab` | próxima janela / anterior / última |
+| `prefix` + `1..9` | ir direto para a janela |
+| `prefix` + `,` / `&` | renomear / fechar janela |
+| `prefix` + `w` | lista visual de janelas/panes |
+| `prefix` + `x` | fechar pane |
+| `prefix` + `!` | desmanchar o pane em janela própria |
+| `prefix` + `o` / `q` | próximo pane / mostrar números dos panes |
+| `prefix` + `{` / `}` | trocar o pane de lugar |
+| `prefix` + `d` / `D` | detach / escolher sessão |
+| `prefix` + `(` / `)` | sessão anterior / próxima |
+| `prefix` + `[` | copy-mode (vi: `hjkl`, `v` seleciona, `y` copia pro Wayland) |
+| `prefix` + `y` | copiar todo o pane pro clipboard (`wl-copy`) |
+| `prefix` + `r` | recarregar a config |
+| `prefix` + `?` | lista todos os atalhos |
+| `prefix` + `:` | prompt de comando do tmux |
+
+Cores da barra e das bordas seguem a paleta retrô do alacritty
+(`#2e2e2e` / `#c0c0c0` / `#3252a8`), e a borda do pane ativo usa o mesmo
+azul do focus-ring do niri.

@@ -9,7 +9,7 @@ echo "==> Pacotes (pacman)"
 sudo pacman -Syu --needed \
     git base-devel \
     niri waybar rofi \
-    alacritty neovim \
+    alacritty neovim tmux \
     pcmanfm gvfs \
     mako polkit-gnome \
     swaybg swayidle gammastep \
@@ -45,6 +45,7 @@ link() {
 
 echo "==> Links das configs"
 link "$REPO_DIR/alacritty" "$HOME/.config/alacritty"
+link "$REPO_DIR/tmux" "$HOME/.config/tmux"
 link "$REPO_DIR/niri" "$HOME/.config/niri"
 link "$REPO_DIR/waybar" "$HOME/.config/waybar"
 link "$REPO_DIR/mako" "$HOME/.config/mako"
