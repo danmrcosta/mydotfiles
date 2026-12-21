@@ -53,9 +53,30 @@ repositório.
 
 ## Atalhos do tmux
 
-Prefixo: **`Ctrl+Space`** (aperte duas vezes para mandar `Ctrl+Space` ao
-programa). A navegação espelha o niri: `hjkl` foca o pane, `HJKL` (Shift)
-redimensiona, `z` maximiza o pane (como o `Super+F` do niri).
+> ⚠️ **A tecla prefix é `Ctrl+Space`** (Ctrl + barra de espaço).
+>
+> Em toda a tabela abaixo, `prefix` significa: **aperte e solte `Ctrl+Space`,
+> depois aperte a tecla**. Exemplo: `prefix` + `|` = `Ctrl+Space`, solta,
+> depois `|`.
+>
+> - Aperte `Ctrl+Space` **duas vezes** se quiser mandar um `Ctrl+Space`
+>   literal pro programa (ex.: `set-mark` no bash).
+> - `prefix` + `?` mostra a lista de todos os atalhos na hora.
+> - A barra de status do tmux também mostra `Ctrl+Space` escrito nela.
+>
+### Primeiros 30 segundos
+
+```text
+Ctrl+Space  |     →  abre uma coluna do lado (split vertical)
+Ctrl+Space  -     →  abre uma linha embaixo (split horizontal)
+Ctrl+Space  h/l   →  pula entre as colunas da esquerda/direita
+Ctrl+Space  j/k   →  pula entre as linhas de baixo/cima
+Ctrl+Space  z     →  maximiza o pane atual (aperta de novo pra voltar)
+Ctrl+Space  x     →  fecha o pane
+```
+
+A navegação espelha o niri: `hjkl` foca o pane, `HJKL` (Shift) redimensiona,
+`z` maximiza o pane (como o `Super+F` do niri).
 
 | Atalho | Ação |
 | --- | --- |
