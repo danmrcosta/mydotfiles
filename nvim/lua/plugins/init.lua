@@ -9,15 +9,32 @@ return {
     end,
   },
 
-  { "stevearc/conform.nvim", opts = require "configs.conform" },
+  {
+    "stevearc/conform.nvim",
+    -- BufWritePre: carrega o conform antes de salvar, senão o format_on_save
+    -- nunca roda (o spec padrão do NvChad só carrega no <leader>fm)
+    event = { "BufWritePre" },
+    opts = require "configs.conform",
+  },
   { "neovim/nvim-lspconfig", config = function() require "configs.lspconfig" end },
 
-  -- Treesitter: garante o parser de C/C++ (o Neovim 0.13 já traz o de C
-  -- embutido, isso é só para não depender disso)
+  -- Treesitter: parsers das linguagens que uso (C/C++, Python, shell, etc.)
   {
     "nvim-treesitter/nvim-treesitter",
     opts = {
-      ensure_installed = { "c", "cpp", "lua", "luadoc", "printf", "vim", "vimdoc" },
+      ensure_installed = {
+        "c",
+        "cpp",
+        "python",
+        "bash",
+        "json",
+        "yaml",
+        "lua",
+        "luadoc",
+        "printf",
+        "vim",
+        "vimdoc",
+      },
     },
   },
 

@@ -41,3 +41,16 @@ map("n", "<leader>cb", function()
   local bin = vim.fn.expand "%:p:r"
   vim.cmd("botright split | term gcc -Wall -Wextra -g '" .. src .. "' -o '" .. bin .. "'")
 end, { desc = "C: compilar com gcc (sem rodar)" })
+
+-- ╭──────────────────────────────────────────────────────────────────────╮
+-- │ Python — rodar o arquivo atual                                        │
+-- ╰──────────────────────────────────────────────────────────────────────╯
+map("n", "<leader>pr", function()
+  if vim.fn.expand "%:e" ~= "py" then
+    vim.notify("Não é um arquivo .py", vim.log.levels.WARN)
+    return
+  end
+  vim.cmd "write"
+  local file = vim.fn.expand "%:p"
+  vim.cmd("botright split | term python3 '" .. file .. "'")
+end, { desc = "Python: rodar o arquivo atual" })
