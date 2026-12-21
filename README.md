@@ -56,34 +56,40 @@ repositório.
 > ⚠️ **A tecla prefix é `Ctrl+Space`** (Ctrl + barra de espaço).
 >
 > Em toda a tabela abaixo, `prefix` significa: **aperte e solte `Ctrl+Space`,
-> depois aperte a tecla**. Exemplo: `prefix` + `|` = `Ctrl+Space`, solta,
-> depois `|`.
+> depois aperte a tecla**. Exemplo: `prefix` + `v` = `Ctrl+Space`, solta,
+> depois `v`.
 >
 > - Aperte `Ctrl+Space` **duas vezes** se quiser mandar um `Ctrl+Space`
 >   literal pro programa (ex.: `set-mark` no bash).
 > - `prefix` + `?` mostra a lista de todos os atalhos na hora.
 > - A barra de status do tmux também mostra `Ctrl+Space` escrito nela.
->
+
 ### Primeiros 30 segundos
 
 ```text
-Ctrl+Space  |     →  abre uma coluna do lado (split vertical)
-Ctrl+Space  -     →  abre uma linha embaixo (split horizontal)
+Ctrl+Space  v     →  abre uma coluna do lado (split vertical)   [LETRA v]
+Ctrl+Space  b     →  abre uma linha embaixo (split horizontal)   [LETRA b]
 Ctrl+Space  h/l   →  pula entre as colunas da esquerda/direita
 Ctrl+Space  j/k   →  pula entre as linhas de baixo/cima
 Ctrl+Space  z     →  maximiza o pane atual (aperta de novo pra voltar)
 Ctrl+Space  x     →  fecha o pane
 ```
 
+Os splits são **teclas de letra** (sem Shift e sem símbolo), então não têm
+como falhar por causa de layout/tecla morta do `us intl`.
+
 A navegação espelha o niri: `hjkl` foca o pane, `HJKL` (Shift) redimensiona,
 `z` maximiza o pane (como o `Super+F` do niri).
 
 | Atalho | Ação |
 | --- | --- |
-| `prefix` + `\|` | split vertical (duas colunas lado a lado) |
-| `prefix` + `-` | split horizontal (duas linhas empilhadas) |
+| `prefix` + `v` | **split vertical** (duas colunas lado a lado) — letra `v` de vertical |
+| `prefix` + `b` | **split horizontal** (duas linhas, novo pane *below*/embaixo) |
+| `prefix` + `\|` ou `%` | alias antigo do split vertical (com Shift) |
+| `prefix` + `-` ou `"` | alias antigo do split horizontal |
 | `prefix` + `h/j/k/l` | ir para o pane à esquerda/baixo/cima/direita |
-| `prefix` + `H/J/K/L` | redimensionar o pane (repetível) |
+| `prefix` + `H/J/K/L` | redimensionar o pane (Shift, repetível) |
+| `prefix` + `Ctrl+h/j/k/l` | redimensionar o pane (sem Shift, repetível) |
 | `prefix` + setas | navegar entre panes (alternativa ao hjkl) |
 | `prefix` + `z` | maximizar / restaurar o pane |
 | `prefix` + `Space` | próximo layout (tiled, main, etc.) |
